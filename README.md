@@ -19,6 +19,17 @@ Earth 主题支持以下 Halo 插件：
 - 友情链接（/links）：<https://www.halo.run/store/apps/app-hfbQg>
 - 图库（/photos）：<https://www.halo.run/store/apps/app-BmQJW>
 - 瞬间（/moments）：<https://www.halo.run/store/apps/app-SnwWD>
+- 多语言（/en）：<https://www.halo.run/store/apps/app-dyauyz31>
+
+安装并启用多语言插件后，Earth 会在顶部导航栏右侧自动提供语言切换器，并让内容、分页与导航链接保持当前语言的路径。主题同时适配了从右到左（RTL）语言，页面方向、间距和对齐会自动镜像。
+
+如果希望使用多语言插件自带的切换器，可将展示位置设为嵌入，并填写以下选择器：
+
+```css
+#header-language-switcher
+```
+
+启用内置切换器后，Earth 自带的语言切换器会自动隐藏，避免出现重复入口。
 
 为了获得更好的体验，你还可以安装以下插件（如果需要）：
 

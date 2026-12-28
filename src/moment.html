@@ -24,7 +24,7 @@
               th:alt="${moment.owner.displayName}"
               class="size-12 rounded-full"
             />
-            <div class="ml-6" style="width: calc(100% - 4.75rem)">
+            <div class="ms-6" style="width: calc(100% - 4.75rem)">
               <div class="mb-2 flex items-center gap-2">
                 <span
                   class="text-sm font-medium text-gray-900 dark:text-slate-50"
@@ -95,7 +95,7 @@
                           <div class="flex min-h-full flex-col items-center justify-center p-4 text-center sm:p-0">
                             <div
                               @click.outside="openVideoModal = false"
-                              class="relative my-4 transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:w-full sm:max-w-xl"
+                              class="relative my-4 transform overflow-hidden rounded-lg bg-white text-start shadow-xl transition-all sm:w-full sm:max-w-xl"
                             >
                               <video th:src="${media.url}" class="w-full" controls></video>
                             </div>
@@ -123,7 +123,7 @@
                   <i x-show="upvoted(name)" x-cloak class="i-tabler-heart-filled size-3"></i>
                   <i x-show="!upvoted(name)" x-cloak class="i-tabler-heart size-3"></i>
                   <span
-                    class="ml-1"
+                    class="ms-1"
                     th:attr="data-upvote-moment-name=${moment.metadata.name}"
                     th:text="${moment.stats.upvote}"
                   >
@@ -135,7 +135,7 @@
                   x-on:click="showComment = !showComment"
                 >
                   <i class="i-tabler-message-circle size-3"></i>
-                  <span class="ml-1" th:text="${moment.stats.approvedComment}"> </span>
+                  <span class="ms-1" th:text="${moment.stats.approvedComment}"> </span>
                 </div>
                 <div
                   th:if="${not #lists.isEmpty(moment.spec.tags)}"
@@ -145,7 +145,7 @@
                   <a
                     th:each="tag,iterStat : ${moment.spec.tags}"
                     th:href="@{/moments(tag=${tag})}"
-                    class="ml-1 hover:text-blue-600 dark:hover:text-blue-400"
+                    class="ms-1 hover:text-blue-600 dark:hover:text-blue-400"
                     th:text="|#${tag}${!iterStat.last ? ' ' : ''}|"
                   ></a>
                 </div>

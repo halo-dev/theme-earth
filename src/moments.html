@@ -51,7 +51,7 @@
                 th:alt="${moment.owner.displayName}"
                 class="size-12 rounded-full"
               />
-              <div class="ml-6" style="width: calc(100% - 4.75rem)">
+              <div class="ms-6" style="width: calc(100% - 4.75rem)">
                 <div
                   th:utext="${content.html}"
                   class="moment-content prose prose-base !max-w-none break-words dark:prose-invert prose-pre:p-0"
@@ -112,7 +112,7 @@
                             <div class="flex min-h-full flex-col items-center justify-center p-4 text-center sm:p-0">
                               <div
                                 @click.outside="openVideoModal = false"
-                                class="relative my-4 transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:w-full sm:max-w-xl"
+                                class="relative my-4 transform overflow-hidden rounded-lg bg-white text-start shadow-xl transition-all sm:w-full sm:max-w-xl"
                               >
                                 <video th:src="${media.url}" class="w-full" controls></video>
                               </div>
@@ -140,7 +140,7 @@
                     <i x-show="upvoted(name)" x-cloak class="i-tabler-heart-filled size-3"></i>
                     <i x-show="!upvoted(name)" x-cloak class="i-tabler-heart size-3"></i>
                     <span
-                      class="ml-1"
+                      class="ms-1"
                       th:attr="data-upvote-moment-name=${moment.metadata.name}"
                       th:text="${moment.stats.upvote}"
                     >
@@ -152,11 +152,11 @@
                     x-on:click="showComment = !showComment"
                   >
                     <i class="i-tabler-message-circle size-3"></i>
-                    <span class="ml-1" th:text="${moment.stats.approvedComment}"> </span>
+                    <span class="ms-1" th:text="${moment.stats.approvedComment}"> </span>
                   </div>
                   <div class="inline-flex items-center text-sm text-gray-400 transition-all dark:text-slate-400">
                     <i class="i-tabler-calendar size-3"></i>
-                    <span class="ml-1" th:text="${#dates.format(moment.spec.releaseTime,'yyyy-MM-dd')}"> </span>
+                    <span class="ms-1" th:text="${#dates.format(moment.spec.releaseTime,'yyyy-MM-dd')}"> </span>
                   </div>
                 </div>
 

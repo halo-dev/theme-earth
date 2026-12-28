@@ -2,11 +2,17 @@
   id="header-menu"
   class="sticky top-0 z-10 flex h-16 bg-white py-3 shadow-sm transition-all dark:bg-gray-800"
   x-data="{ open : false }"
-  th:with="menu = ${menuFinder.getPrimary()}"
+  th:with="
+    menu = ${menuFinder.getPrimary()},
+    hasMultilingual = ${multilingualFinder != null and multilingualFinder.enabled()},
+    showLanguageSwitcher = ${hasMultilingual and !multilingualFinder.builtInSwitcherEnabled()},
+    languages = ${showLanguageSwitcher ? multilingualFinder.languages() : null},
+    currentLanguage = ${showLanguageSwitcher ? multilingualFinder.current() : null}
+  "
 >
   <div class="mx-auto flex h-full w-full max-w-7xl justify-between px-4 lg:px-6">
     <div class="flex h-full items-center gap-6">
-      <div class="mr-2 h-full">
+      <div class="me-2 h-full">
         <a href="/" class="inline-flex h-full items-center">
           <img
             th:if="${theme.config.global.logo_type == 'image'} and ${not #strings.isEmpty(site.logo)}"
@@ -48,11 +54,11 @@
             x-transition:leave="transition ease-in duration-75"
             x-transition:leave-start="transform opacity-100 scale-100"
             x-transition:leave-end="transform opacity-0 scale-95"
-            class="menu-dropdown absolute left-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+            class="menu-dropdown absolute start-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
           >
             <li
               th:each="childMenuItem : ${menuItem.children}"
-              class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+              class="flex w-full items-center text-start text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
             >
               <a
                 class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
@@ -92,7 +98,7 @@
             x-transition:leave="transition ease-in duration-75"
             x-transition:leave-start="transform opacity-100 scale-100"
             x-transition:leave-end="transform opacity-0 scale-95"
-            class="absolute right-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+            class="absolute end-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
           >
             <template x-for="colorScheme in colorSchemes">
               <li
@@ -114,6 +120,71 @@
           >
             <div class="i-tabler-search text-lg"></div>
           </a>
+        </li>
+        <li
+          th:if="${hasMultilingual}"
+          id="header-language-switcher"
+          class="relative flex items-center"
+          x-data="dropdown"
+          @mouseenter="open()"
+          @mouseleave="close()"
+          @click.outside="show = false"
+          @keydown.escape.window="show = false"
+        >
+          <th:block th:if="${showLanguageSwitcher and currentLanguage != null}">
+            <button
+              type="button"
+              class="flex cursor-pointer items-center gap-1.5 text-gray-600 transition-all hover:text-blue-600 dark:text-slate-100 dark:hover:text-gray-300"
+              th:aria-label="#{fragment.header.changeLanguage}"
+              th:title="${currentLanguage.name}"
+              aria-haspopup="menu"
+              :aria-expanded="show"
+              @click="open()"
+            >
+              <span class="i-tabler-world text-lg" aria-hidden="true"></span>
+              <span
+                class="hidden max-w-[8rem] truncate text-sm font-medium sm:inline-block"
+                th:lang="${currentLanguage.locale}"
+                th:dir="${currentLanguage.dir}"
+                th:text="${currentLanguage.name}"
+              ></span>
+              <span class="hidden i-tabler-chevron-down text-xs sm:inline-block" aria-hidden="true"></span>
+            </button>
+            <ul
+              role="menu"
+              th:aria-label="#{fragment.header.changeLanguage}"
+              @mouseenter="open()"
+              @mouseleave="close()"
+              x-show="show"
+              x-cloak
+              x-transition:enter="transition ease-out duration-100"
+              x-transition:enter-start="transform opacity-0 scale-95"
+              x-transition:enter-end="transform opacity-100 scale-100"
+              x-transition:leave="transition ease-in duration-75"
+              x-transition:leave-start="transform opacity-100 scale-100"
+              x-transition:leave-end="transform opacity-0 scale-95"
+              class="absolute end-0 top-full z-10 mt-2 w-48 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+            >
+              <li th:each="language : ${languages}">
+                <a
+                  class="flex w-full items-center justify-between gap-2 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-blue-600 dark:text-slate-50 dark:hover:bg-slate-600 dark:hover:text-gray-300"
+                  th:href="${language.url}"
+                  th:hreflang="${language.locale}"
+                  th:lang="${language.locale}"
+                  th:aria-current="${language.current ? 'page' : null}"
+                  th:classappend="${language.current ? 'font-medium text-blue-600 dark:text-slate-50' : ''}"
+                  role="menuitem"
+                >
+                  <span class="truncate" th:dir="${language.dir}" th:text="${language.name}"></span>
+                  <span
+                    th:if="${language.current}"
+                    class="i-tabler-check shrink-0 text-base"
+                    aria-hidden="true"
+                  ></span>
+                </a>
+              </li>
+            </ul>
+          </th:block>
         </li>
         <li
           x-data="dropdown"
@@ -141,11 +212,11 @@
               x-transition:leave="transition ease-in duration-75"
               x-transition:leave-start="transform opacity-100 scale-100"
               x-transition:leave-end="transform opacity-0 scale-95"
-              class="absolute right-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
+              class="absolute end-0 z-10 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white shadow dark:divide-slate-600 dark:bg-slate-700"
             >
               <li
                 sec:authorize="isAuthenticated()"
-                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+                class="flex w-full items-center text-start text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
               >
                 <a
                   class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
@@ -157,7 +228,7 @@
               </li>
               <li
                 sec:authorize="isAuthenticated()"
-                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+                class="flex w-full items-center text-start text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
               >
                 <a
                   class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
@@ -168,7 +239,7 @@
               </li>
               <li
                 sec:authorize="isAnonymous()"
-                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+                class="flex w-full items-center text-start text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
               >
                 <a
                   class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
@@ -230,7 +301,7 @@
               <span th:text="${menuItem.status.displayName}"></span>
             </a>
             <ul class="divide-y divide-gray-100 dark:divide-slate-800" th:if="${not #lists.isEmpty(menuItem.children)}">
-              <li th:each="childMenuItem : ${menuItem.children}" class="flex w-full items-center text-left text-sm">
+              <li th:each="childMenuItem : ${menuItem.children}" class="flex w-full items-center text-start text-sm">
                 <a
                   class="size-full truncate px-4 py-2 text-gray-600 dark:text-slate-200"
                   th:href="@{${childMenuItem.status.href}}"

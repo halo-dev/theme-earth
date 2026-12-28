@@ -1,5 +1,5 @@
 <th:block th:with="social_media = ${theme.config.footer.social_media}">
-  <div th:unless="${#lists.isEmpty(social_media)}" class="mt-4 flex justify-center space-x-6 sm:mt-0">
+  <div th:unless="${#lists.isEmpty(social_media)}" class="mt-4 flex justify-center gap-x-6 sm:mt-0">
     <th:block th:each="item : ${social_media}">
       <a
         th:if="${item.url_type == 'normal'}"

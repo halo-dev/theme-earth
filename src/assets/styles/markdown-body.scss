@@ -46,3 +46,49 @@
     margin-right: 0;
   }
 }
+
+[dir="rtl"] .markdown-body {
+  blockquote,
+  .markdown-alert {
+    border-left: 0;
+    border-right: 0.25em solid var(--color-border-default);
+  }
+
+  .markdown-alert.markdown-alert-note {
+    border-right-color: var(--color-accent-fg);
+  }
+
+  .markdown-alert.markdown-alert-important {
+    border-right-color: var(--color-done-fg);
+  }
+
+  .markdown-alert.markdown-alert-warning {
+    border-right-color: var(--color-attention-fg);
+  }
+
+  ul,
+  ol {
+    padding-left: 0;
+    padding-right: 2em;
+  }
+
+  ul.no-list,
+  ol.no-list {
+    padding: 0;
+  }
+
+  dd {
+    margin-right: 0;
+  }
+
+  pre {
+    direction: ltr;
+    text-align: left;
+  }
+
+  :not(pre) > code,
+  tt {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}

@@ -67,7 +67,7 @@
                   th:href="|/console/posts/editor?name=${post.metadata.name}&returnToView=true|"
                   class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md border border-gray-200 bg-white px-4 py-1 text-sm font-medium leading-6 text-gray-600 shadow-sm hover:bg-gray-50 focus:shadow-none focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 dark:hover:text-white"
                 >
-                  <span class="i-tabler-edit text-lg transition-all group-hover:-translate-x-1"></span>
+                  <span class="i-tabler-edit text-lg transition-all group-hover:-translate-x-1 rtl:group-hover:translate-x-1"></span>
                   <span th:text="#{common.edit}"></span>
                 </a>
               </template>
@@ -160,7 +160,7 @@
               th:title="${postCursor.previous.spec.title}"
             >
               <span
-                class="i-tabler-chevron-left translate-x-1 text-lg transition-all group-hover:-translate-x-0"
+                class="i-tabler-chevron-left translate-x-1 text-lg transition-all group-hover:-translate-x-0 rtl:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-0"
               ></span>
               <span th:text="${#strings.abbreviate(postCursor.previous.spec.title,20)}"></span>
             </a>
@@ -175,7 +175,7 @@
             >
               <span th:text="${#strings.abbreviate(postCursor.next.spec.title,20)}"></span>
               <span
-                class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0"
+                class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0 rtl:translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-0"
               ></span>
             </a>
           </div>

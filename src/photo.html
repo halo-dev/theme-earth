@@ -16,7 +16,7 @@
             th:href="@{${backUrl}}"
             class="inline-flex items-center gap-1 text-sm text-gray-500 transition-all hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200"
           >
-            <span class="i-tabler-arrow-left text-base"></span>
+            <span class="i-tabler-arrow-left text-base rtl:rotate-180"></span>
             <span th:text="#{page.photo.backToList}"></span>
           </a>
         </div>
@@ -199,7 +199,9 @@
             th:title="${prev.spec.displayName}"
             class="group inline-flex max-w-[45%] items-center gap-2 text-sm text-gray-600 transition-all hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-100"
           >
-            <span class="i-tabler-chevron-left shrink-0 text-lg transition-transform group-hover:-translate-x-1"></span>
+            <span
+              class="i-tabler-chevron-left shrink-0 text-lg transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1"
+            ></span>
             <span class="truncate" th:text="${#strings.abbreviate(prev.spec.displayName, 24)}"></span>
           </a>
           <span th:if="${prev == null}" class="text-sm text-gray-300 dark:text-slate-600"></span>
@@ -213,7 +215,9 @@
             class="group inline-flex max-w-[45%] items-center gap-2 text-sm text-gray-600 transition-all hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-100"
           >
             <span class="truncate" th:text="${#strings.abbreviate(next.spec.displayName, 24)}"></span>
-            <span class="i-tabler-chevron-right shrink-0 text-lg transition-transform group-hover:translate-x-1"></span>
+            <span
+              class="i-tabler-chevron-right shrink-0 text-lg transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+            ></span>
           </a>
           <span th:if="${next == null}" class="text-sm text-gray-300 dark:text-slate-600"></span>
         </div>

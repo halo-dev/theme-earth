@@ -1,4 +1,4 @@
-<ul th:fragment="next (categories)" class="my-3 ml-3 space-y-1 border-l pl-2 dark:border-slate-700">
+<ul th:fragment="next (categories)" class="my-3 ms-3 space-y-1 border-s ps-2 dark:border-slate-700">
   <li th:fragment="single (categories)" th:each="category : ${categories}">
     <a
       th:href="@{${category.status.permalink}}"
