@@ -11,7 +11,9 @@
       th:href="@{/tags}"
     >
       <span th:text="#{common.more}"></span>
-      <span class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0"></span>
+      <span
+        class="i-tabler-chevron-right -translate-x-1 text-lg transition-all group-hover:translate-x-0 rtl:translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-0"
+      ></span>
     </a>
   </div>
   <div class="mt-2 flex flex-wrap gap-2" th:with="tags = ${tagFinder.list(1,50)}">

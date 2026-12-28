@@ -24,7 +24,7 @@
           class="truncate px-3 text-base"
           th:href="@{${categoryItem.status.permalink}}"
           th:text="${categoryItem.spec.displayName}"
-          th:classappend="${#lists.isEmpty(categoryItem.children) ? '' : '!pr-1'}"
+          th:classappend="${#lists.isEmpty(categoryItem.children) ? '' : '!pe-1'}"
         >
         </a>
         <button
@@ -34,7 +34,7 @@
         >
           <span
             class="i-tabler-chevron-right block transition-all duration-300"
-            x-bind:class="show ? 'rotate-90' : ''"
+            x-bind:class="show ? 'rotate-90' : 'rtl:rotate-180'"
           ></span>
         </button>
       </div>
@@ -51,7 +51,7 @@
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute left-0 z-10 mt-2 w-60 overflow-hidden rounded bg-white p-2 shadow dark:bg-slate-800"
+        class="absolute start-0 z-10 mt-2 w-60 overflow-hidden rounded bg-white p-2 shadow dark:bg-slate-800"
       >
         <li th:replace="~{modules/category-tree :: single(categories=${categoryItem.children})}" />
       </ul>

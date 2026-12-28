@@ -12,7 +12,7 @@ html {
 }
 
 .toc-list-item > .toc-list {
-  @apply my-3 ml-3 space-y-1 border-l pl-2;
+  @apply my-3 ms-3 space-y-1 border-s ps-2;
 }
 
 .pattern-header-text {
@@ -32,4 +32,15 @@ select {
   align-items: center;
   padding-right: 1.85em;
   display: inline-flex;
+}
+
+[dir="rtl"] select {
+  background-position: left 0.3em center;
+  padding-right: 0;
+  padding-left: 1.85em;
+}
+
+[dir="rtl"] shiki-code {
+  direction: ltr;
+  text-align: left;
 }
